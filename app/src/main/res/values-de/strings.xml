@@ -39,4 +39,13 @@
     <string name="reflection_prompt">Was hat sich seitdem verändert?</string>
     <string name="todays_threads">Heutige Fäden (%d)</string>
     <string name="no_threads_today">Heute wurden noch keine Fäden gewebt.\nErfasse oben deinen ersten Moment.</string>
+    <string name="default_prompt">Was beschäftigt dich gerade?</string>
+    <string name="prompt_morning_energy">Welches Wort beschreibt deine Morgenenergie?</string>
+    <string name="prompt_moment_pause">Welcher Moment hat dich heute innehalten lassen?</string>
+    <string name="prompt_small_detail">Was ist ein kleines Detail von heute, an das du dich erinnern möchtest?</string>
+    <string name="prompt_heart_feeling">Wie fühlt sich dein Herz heute Abend an?</string>
+    <string name="weave_summary_words">Ein Tag gewoben mit %s.</string>
+    <string name="weave_summary_quiet">Ein ruhiger, reflektierender Tag.</string>
+    <string name="echo_from_date">Echo vom %s</string>
+    <string name="prompt_with_question">Impuls: %s</string>
 </resources>

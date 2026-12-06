@@ -20,19 +20,21 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.alextruck.dayloom.domain.model.ReflectivePrompt
 import com.alextruck.dayloom.domain.model.Thread
-import com.alextruck.dayloom.ui.theme.LocalStrings
+import com.alextruck.dayloom.domain.model.ThreadType
+import androidx.compose.ui.res.stringResource
+import com.alextruck.dayloom.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomePage(
     viewModel: HomeViewModel,
-    onNavigateToCreate: (String) -> Unit,
+    onNavigateToCreate: (ReflectivePrompt) -> Unit,
     onNavigateToWeave: (String) -> Unit,
     onNavigateToEcho: (Long) -> Unit,
     onNavigateToSettings: () -> Unit
 ) {
-    val strings = LocalStrings.current
     val threads by viewModel.todayThreads.collectAsState()
     val weave by viewModel.todayWeave.collectAsState()
     val echo by viewModel.echoThread.collectAsState()
@@ -41,10 +43,10 @@ fun HomePage(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(strings.appName, style = MaterialTheme.typography.headlineMedium) },
+                title = { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium) },
                 actions = {
                     IconButton(onClick = onNavigateToSettings) {
-                        Icon(Icons.Default.Settings, contentDescription = strings.settings)
+                        Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.settings))
                     }
                 }
             )
@@ -55,7 +57,7 @@ fun HomePage(
                 shape = CircleShape,
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
-                Icon(Icons.Default.Add, contentDescription = strings.addThread, tint = Color.White)
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_thread), tint = Color.White)
             }
         }
     ) { padding ->
@@ -78,18 +80,18 @@ fun HomePage(
                 ) {
                     Column(modifier = Modifier.padding(20.dp)) {
                         Text(
-                            text = strings.quietMomentPrompt,
+                            text = stringResource(R.string.quiet_moment_prompt),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = prompt,
+                            text = stringResource(prompt.textRes),
                             style = MaterialTheme.typography.titleLarge
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            text = strings.tapToWeave,
+                            text = stringResource(R.string.tap_to_weave),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.secondary
                         )
@@ -109,7 +111,7 @@ fun HomePage(
                     ) {
                         Column(modifier = Modifier.padding(20.dp)) {
                             Text(
-                                text = strings.echoFromPast30,
+                                text = stringResource(R.string.echo_from_past_30),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.secondary
                             )
@@ -120,7 +122,7 @@ fun HomePage(
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = strings.reflectionPrompt,
+                                text = stringResource(R.string.reflection_prompt),
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }
@@ -140,7 +142,7 @@ fun HomePage(
                     ) {
                         Column(modifier = Modifier.padding(20.dp)) {
                             Text(
-                                text = strings.todaysEveningWeave,
+                                text = stringResource(R.string.todays_evening_weave),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -156,7 +158,7 @@ fun HomePage(
 
             item {
                 Text(
-                    text = strings.todaysThreadsFormat(threads.size),
+                    text = stringResource(R.string.todays_threads, threads.size),
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(top = 8.dp)
                 )
@@ -171,7 +173,7 @@ fun HomePage(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = strings.noThreadsToday,
+                            text = stringResource(R.string.no_threads_today),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                         )
@@ -208,7 +210,7 @@ fun ThreadItem(thread: Thread) {
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = if (thread.type == com.alextruck.dayloom.domain.model.ThreadType.EMOJI) thread.content else "✦",
+                    text = if (thread.type == ThreadType.EMOJI) thread.content else "✦",
                     fontSize = 20.sp
                 )
             }
