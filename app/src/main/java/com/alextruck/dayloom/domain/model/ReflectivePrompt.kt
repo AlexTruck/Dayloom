@@ -1,30 +1,19 @@
 package com.alextruck.dayloom.domain.model
 
-import java.util.Locale
+import androidx.annotation.StringRes
+import com.alextruck.dayloom.R
+import kotlin.random.Random
 
-enum class ReflectivePrompt(val questionEn: String, val questionDe: String) {
-    MORNING_ENERGY(
-        "What word describes your morning energy?",
-        "Welches Wort beschreibt deine Morgenenergie?"
-    ),
-    MOMENT_PAUSE(
-        "Which moment made you pause today?",
-        "Welcher Moment hat dich heute innehalten lassen?"
-    ),
-    SMALL_DETAIL(
-        "What is a small detail you want to remember from today?",
-        "Was ist ein kleines Detail von heute, an das du dich erinnern möchtest?"
-    ),
-    HEART_FEELING(
-        "How is your heart feeling this evening?",
-        "Wie fühlt sich dein Herz heute Abend an?"
-    );
+/** Reflective prompts; the localized text lives in strings.xml. */
+enum class ReflectivePrompt(@StringRes val textRes: Int) {
+    MORNING_ENERGY(R.string.prompt_morning_energy),
+    MOMENT_PAUSE(R.string.prompt_moment_pause),
+    SMALL_DETAIL(R.string.prompt_small_detail),
+    HEART_FEELING(R.string.prompt_heart_feeling);
 
     companion object {
-        fun random(): String {
-            val isGerman = Locale.getDefault().language.equals("de", ignoreCase = true)
-            val prompt = entries.random()
-            return if (isGerman) prompt.questionDe else prompt.questionEn
-        }
+        fun random(random: Random = Random.Default): ReflectivePrompt = entries.random(random)
+
+        fun fromKey(key: String?): ReflectivePrompt? = entries.firstOrNull { it.name == key }
     }
 }

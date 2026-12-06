@@ -20,13 +20,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.alextruck.dayloom.domain.model.ReflectivePrompt
 import com.alextruck.dayloom.domain.model.Thread
+import com.alextruck.dayloom.domain.model.ThreadType
+import androidx.compose.ui.res.stringResource
+import com.alextruck.dayloom.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomePage(
     viewModel: HomeViewModel,
-    onNavigateToCreate: (String) -> Unit,
+    onNavigateToCreate: (ReflectivePrompt) -> Unit,
     onNavigateToWeave: (String) -> Unit,
     onNavigateToEcho: (Long) -> Unit,
     onNavigateToSettings: () -> Unit
@@ -39,10 +43,10 @@ fun HomePage(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Dayloom", style = MaterialTheme.typography.headlineMedium) },
+                title = { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium) },
                 actions = {
                     IconButton(onClick = onNavigateToSettings) {
-                        Icon(Icons.Default.Settings, contentDescription = "Settings")
+                        Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.settings))
                     }
                 }
             )
@@ -53,7 +57,7 @@ fun HomePage(
                 shape = CircleShape,
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
-                Icon(Icons.Default.Add, contentDescription = "Add Thread", tint = Color.White)
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_thread), tint = Color.White)
             }
         }
     ) { padding ->
@@ -76,18 +80,18 @@ fun HomePage(
                 ) {
                     Column(modifier = Modifier.padding(20.dp)) {
                         Text(
-                            text = "A quiet moment for you",
+                            text = stringResource(R.string.quiet_moment_prompt),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = prompt,
+                            text = stringResource(prompt.textRes),
                             style = MaterialTheme.typography.titleLarge
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            text = "Tap to weave a thread →",
+                            text = stringResource(R.string.tap_to_weave),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.secondary
                         )
@@ -107,7 +111,7 @@ fun HomePage(
                     ) {
                         Column(modifier = Modifier.padding(20.dp)) {
                             Text(
-                                text = "Echo from 30 Days Ago",
+                                text = stringResource(R.string.echo_from_past_30),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.secondary
                             )
@@ -118,7 +122,7 @@ fun HomePage(
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "What has changed since then? Tap to reflect.",
+                                text = stringResource(R.string.reflection_prompt),
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }
@@ -138,7 +142,7 @@ fun HomePage(
                     ) {
                         Column(modifier = Modifier.padding(20.dp)) {
                             Text(
-                                text = "Today's Evening Weave",
+                                text = stringResource(R.string.todays_evening_weave),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -154,7 +158,7 @@ fun HomePage(
 
             item {
                 Text(
-                    text = "Today's Threads (${threads.size})",
+                    text = stringResource(R.string.todays_threads, threads.size),
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(top = 8.dp)
                 )
@@ -169,7 +173,7 @@ fun HomePage(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "No threads woven yet today.\nCapture your first moment above.",
+                            text = stringResource(R.string.no_threads_today),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                         )
@@ -206,7 +210,7 @@ fun ThreadItem(thread: Thread) {
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = if (thread.type == com.alextruck.dayloom.domain.model.ThreadType.EMOJI) thread.content else "✦",
+                    text = if (thread.type == ThreadType.EMOJI) thread.content else "✦",
                     fontSize = 20.sp
                 )
             }

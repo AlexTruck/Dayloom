@@ -13,20 +13,25 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.alextruck.dayloom.domain.model.Weave
 import androidx.core.graphics.toColorInt
+import androidx.compose.ui.res.stringResource
+import com.alextruck.dayloom.R
+import com.alextruck.dayloom.ui.displayDate
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WeaveDetailPage(
     weave: Weave?,
+    isLoading: Boolean,
     onNavigateBack: () -> Unit
 ) {
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Evening Weave") },
+                title = { Text(stringResource(R.string.evening_weave)) },
                 navigationIcon = {
                     TextButton(onClick = onNavigateBack) {
-                        Text("Back")
+                        Text(stringResource(R.string.back))
                     }
                 }
             )
@@ -39,9 +44,13 @@ fun WeaveDetailPage(
                 .padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
-            if (weave == null) {
+            if (isLoading) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("No Weave generated for this date yet.")
+                    CircularProgressIndicator()
+                }
+            } else if (weave == null) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(stringResource(R.string.no_weave_date))
                 }
             } else {
                 Card(
@@ -51,7 +60,7 @@ fun WeaveDetailPage(
                 ) {
                     Column(modifier = Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         Text(
-                            text = "Date: ${weave.dateString}",
+                            text = displayDate(weave.dateString),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -84,7 +93,7 @@ fun WeaveDetailPage(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
                     Column(modifier = Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(text = "Atmospheric Palette", style = MaterialTheme.typography.titleLarge)
+                        Text(text = stringResource(R.string.atmospheric_palette), style = MaterialTheme.typography.titleLarge)
                         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                             weave.colorPaletteHex.forEach { hex ->
                                 val color = try {
