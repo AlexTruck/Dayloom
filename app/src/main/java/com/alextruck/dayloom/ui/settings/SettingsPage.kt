@@ -1,44 +1,36 @@
 package com.alextruck.dayloom.ui.settings
 
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
-import android.os.Handler
-import android.os.Looper
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.os.ConfigurationCompat
 import com.alextruck.dayloom.R
-import com.alextruck.dayloom.util.LanguageManager
 
-fun Context.findActivity(): Activity? {
-    var context = this
-    while (context is ContextWrapper) {
-        if (context is Activity) return context
-        context = context.baseContext
-    }
-    return null
-}
+private data class LanguageOption(val tag: String, val labelRes: Int)
+
+private val languageOptions = listOf(
+    LanguageOption("en", R.string.english),
+    LanguageOption("de", R.string.deutsch)
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsPage(
+    onLanguageSelected: (String) -> Unit,
     onNavigateBack: () -> Unit
 ) {
-    val context = LocalContext.current
     var notificationsEnabled by remember { mutableStateOf(true) }
     var quietHours by remember { mutableStateOf(true) }
 
-    val currentLocale = AppCompatDelegate.getApplicationLocales().toLanguageTags()
-    var selectedLanguage by remember { mutableStateOf(if (currentLocale.startsWith("de")) "de" else "en") }
+    // Effective UI language (per-app choice, or the system language if none was chosen).
+    val currentLanguage = ConfigurationCompat.getLocales(LocalConfiguration.current)[0]?.language
+    val selectedLanguage = languageOptions.firstOrNull { it.tag == currentLanguage }?.tag ?: "en"
 
     Scaffold(
         topBar = {
@@ -71,39 +63,19 @@ fun SettingsPage(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Button(
-                            onClick = {
-                                selectedLanguage = "en"
-                                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en"))
-                                LanguageManager.saveLastRoute(context, "settings")
-                                Handler(Looper.getMainLooper()).postDelayed({
-                                    context.findActivity()?.recreate()
-                                }, 100)
-                            },
-                            modifier = Modifier.weight(1f),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = if (selectedLanguage == "en") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
-                            ),
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Text(stringResource(R.string.english))
-                        }
-                        Button(
-                            onClick = {
-                                selectedLanguage = "de"
-                                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("de"))
-                                LanguageManager.saveLastRoute(context, "settings")
-                                Handler(Looper.getMainLooper()).postDelayed({
-                                    context.findActivity()?.recreate()
-                                }, 100)
-                            },
-                            modifier = Modifier.weight(1f),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = if (selectedLanguage == "de") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
-                            ),
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Text(stringResource(R.string.deutsch))
+                        languageOptions.forEach { option ->
+                            val selected = option.tag == selectedLanguage
+                            Button(
+                                onClick = { if (!selected) onLanguageSelected(option.tag) },
+                                modifier = Modifier.weight(1f),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
+                                    contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                                ),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Text(stringResource(option.labelRes))
+                            }
                         }
                     }
                 }
